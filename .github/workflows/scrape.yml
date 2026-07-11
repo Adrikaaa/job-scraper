@@ -1,0 +1,45 @@
+name: Daily Job Scrape
+
+on:
+  schedule:
+    # Run every day at 9 AM IST (3:30 AM UTC)
+    - cron: "30 3 * * *"
+
+  # Also allow manual trigger
+  workflow_dispatch:
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: "18"
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Run scraper
+        run: npm start
+
+      - name: Upload results
+        uses: actions/upload-artifact@v3
+        with:
+          name: job-results
+          path: jobs_found.csv
+          retention-days: 90
+
+      - name: Commit & push results
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "Job Scraper Bot"
+          git add jobs_found.csv
+          git commit -m "Daily job scrape - $(date)" || echo "No changes to commit"
+          git push
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

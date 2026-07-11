@@ -1,0 +1,25 @@
+{
+  "name": "job-scraper",
+  "version": "1.0.0",
+  "description": "Automated internship job scraper for AI/Fullstack roles in India",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "scrape": "node index.js",
+    "test": "node index.js"
+  },
+  "keywords": [
+    "scraper",
+    "job",
+    "internship",
+    "automation"
+  ],
+  "author": "Adrika",
+  "license": "MIT",
+  "dependencies": {
+    "puppeteer": "^21.0.0"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}
