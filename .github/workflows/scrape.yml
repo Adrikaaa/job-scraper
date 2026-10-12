@@ -8,18 +8,22 @@ on:
   # Also allow manual trigger
   workflow_dispatch:
 
+# Needed so the job can push jobs_found.csv back to the repo
+permissions:
+  contents: write
+
 jobs:
   scrape:
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
 
       - name: Setup Node.js
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@v4
         with:
-          node-version: "18"
+          node-version: "20"
 
       - name: Install dependencies
         run: npm install
@@ -28,18 +32,21 @@ jobs:
         run: npm start
 
       - name: Upload results
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
           name: job-results
           path: jobs_found.csv
           retention-days: 90
+          if-no-files-found: ignore
 
       - name: Commit & push results
         run: |
+          if [ ! -f jobs_found.csv ]; then
+            echo "No jobs_found.csv produced (no matching jobs) - nothing to commit"
+            exit 0
+          fi
           git config --local user.email "action@github.com"
           git config --local user.name "Job Scraper Bot"
           git add jobs_found.csv
           git commit -m "Daily job scrape - $(date)" || echo "No changes to commit"
           git push
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
