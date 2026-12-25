@@ -1,6 +1,6 @@
 # Job Scraper 🚀
 
-Automated scraper for finding AI/Fullstack internships on job boards (Workable, AngelList, etc.) with keyword filtering and CSV export.
+Automated scraper for finding AI/Fullstack internships on Internshala and Workable, with title filtering and CSV export.
 
 ## Quick Start
 
@@ -16,10 +16,10 @@ npm start
 ```
 
 This will:
-- Scrape Workable & AngelList for internships
-- Filter by keywords: AI, Fullstack, Backend, Frontend, Machine Learning
-- Filter by min stipend: ₹5,000/month
-- Save results to `jobs_found.csv`
+- Read internship listings from Internshala and Workable (India)
+- Keep AI, software developer and full stack roles; drop senior and unrelated ones
+- Drop unpaid internships and stipends under ₹5,000/month
+- Add only new internships to `jobs_found.csv`
 
 ### 3. Output
 Check `jobs_found.csv` for:
@@ -32,16 +32,8 @@ Check `jobs_found.csv` for:
 
 ## Customization
 
-Edit the `CONFIG` object in `index.js`:
-
-```javascript
-const CONFIG = {
-  keywords: ['AI', 'Fullstack', 'Backend', 'Frontend'],
-  locations: ['Bangalore', 'Remote', 'India'],
-  minStipend: 5000,  // Change this
-  jobsFile: 'jobs_found.csv'
-};
-```
+Edit `CONFIG` (sites, searches, minimum stipend), `ROLES` and `EXCLUDED` at the top of `index.js`.
+Run `npm test` to check the filters.
 
 ## Automation (GitHub Actions)
 
@@ -88,16 +80,9 @@ Then add email sending after `saveToCSV()`.
 
 ## Troubleshooting
 
-**"Puppeteer timeout"**
-- Websites may be slow. Increase timeout in code: `page.setDefaultTimeout(30000)`
-
-**"No jobs found"**
-- Websites may have changed HTML structure. Check `screenshots/` folder to see what loaded
-- Update selectors in the code
-
-**"CORS blocked"**
-- Some sites don't allow scraping. This is a limitation of browser-based scraping
-- Alternative: Use official APIs (AngelList has one)
+**"No internships could be read from any site"**
+- The sites may be blocking the request or may have changed their pages. The log shows the result for each one
+- If Internshala changed its HTML, update the selectors in `parseInternshala`
 
 ## What This Is & Isn't
 

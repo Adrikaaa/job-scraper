@@ -6,7 +6,7 @@
   "scripts": {
     "start": "node index.js",
     "scrape": "node index.js",
-    "test": "node index.js"
+    "test": "node --test"
   },
   "keywords": [
     "scraper",
@@ -17,9 +17,9 @@
   "author": "Adrika",
   "license": "MIT",
   "dependencies": {
-    "puppeteer": "^21.0.0"
+    "cheerio": "^1.0.0"
   },
   "engines": {
-    "node": ">=14.0.0"
+    "node": ">=20.0.0"
   }
 }
